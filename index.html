@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Operaciones</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de Lucide Icons (similar a Font Awesome) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Estilo personalizado para las pestañas */
+        .tab-button.active {
+            border-bottom: 3px solid #7c3aed; /* Púrpura */
+            color: #7c3aed;
+            font-weight: 600;
+        }
+        /* Estilos generales de la aplicación */
+        .header-bg {
+            background-color: #7c3aed; /* Púrpura oscuro para la barra superior */
+        }
+        .subheader-bg {
+            background-color: #f7f7f7;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <!-- BARRA SUPERIOR (HEADER) -->
+    <!-- <header class="header-bg text-white p-3 shadow-lg flex justify-between items-center sticky top-0 z-10">
+        <div class="flex items-center space-x-4">
+            <h1 class="text-xl font-bold">Operaciones</h1>
+            <nav class="hidden md:flex space-x-4 text-sm">
+                <a href="#" class="hover:text-gray-200">Reporte de Vuelo</a>
+                <a href="#" class="hover:text-gray-200">Vuelos</a>
+                <a href="#" class="hover:text-gray-200">Países</a>
+                <a href="#" class="hover:text-gray-200">Aeronaves</a>
+            </nav>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="relative">
+                <i data-lucide="bell" class="w-5 h-5"></i>
+                <span class="absolute top-0 right-0 block h-2 w-2 rounded-full ring-2 ring-white bg-green-400"></span>
+            </span>
+            <span class="flex items-center space-x-1">
+                <span class="text-sm">JORGE PEREA</span>
+                <i data-lucide="user-circle" class="w-6 h-6"></i>
+            </span>
+        </div>
+    </header> -->
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="p-4 md:p-8">
+        
+        <!-- VISTA DE LISTA DE REPORTES (image (8).png) -->
+        <section id="list-view" class="bg-white rounded-lg shadow-xl p-6 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 border-b pb-4">
+                <h2 class="text-2xl font-semibold text-gray-800">Reporte</h2>
+                <div class="flex space-x-2 mt-4 md:mt-0">
+                    <button class="flex items-center px-4 py-2 bg-green-500 text-white font-medium rounded-lg shadow-md hover:bg-green-600 transition">
+                        <i data-lucide="plus" class="w-4 h-4 mr-1"></i> CREAR
+                    </button>
+                    <button class="flex items-center px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg shadow-md hover:bg-gray-100 transition">
+                        <i data-lucide="upload" class="w-4 h-4 mr-1"></i> IMPORTAR
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controles de Filtro y Búsqueda -->
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6 space-y-4 md:space-y-0">
+                <input type="text" placeholder="Buscar..." class="w-full md:w-1/3 px-4 py-2 border border-gray-300 rounded-lg focus:ring-violet-500 focus:border-violet-500">
+                <div class="flex space-x-4 text-sm text-gray-600">
+                    <button class="flex items-center hover:text-violet-600 transition">Filtros <i data-lucide="filter" class="w-4 h-4 ml-1"></i></button>
+                    <button class="flex items-center hover:text-violet-600 transition">Agrupar por <i data-lucide="chevron-down" class="w-4 h-4 ml-1"></i></button>
+                    <button class="flex items-center hover:text-violet-600 transition">Favoritos <i data-lucide="star" class="w-4 h-4 ml-1"></i></button>
+                </div>
+            </div>
+
+            <!-- Tabla de Reportes -->
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead>
+                        <tr class="text-left text-xs font-medium text-gray-500 uppercase tracking-wider bg-gray-50">
+                            <th class="p-3"></th>
+                            <th class="p-3">Número de Reporte</th>
+                            <th class="p-3">Escoja el Vuelo</th>
+                            <th class="p-3">Línea Aérea</th>
+                            <th class="p-3">Tipo de Aeronave</th>
+                            <th class="p-3">ETA</th>
+                            <th class="p-3">Tipo de Servicio</th>
+                            <th class="p-3">Matricula</th>
+                            <th class="p-3">Estado del Reporte</th>
+                            <th class="p-3">Estado Vuelo</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 text-sm">
+                        <!-- Fila de ejemplo (Hacer clic para ver detalle) -->
+                        <tr class="hover:bg-violet-50 cursor-pointer" onclick="showDetailView('REP-12258')">
+                            <td class="p-3"><input type="checkbox" class="rounded text-violet-600"></td>
+                            <td class="p-3 text-violet-600 font-medium">REP-12258</td>
+                            <td class="p-3">LAN CARGO L7-1813</td>
+                            <td class="p-3">LAN CARGO</td>
+                            <td class="p-3">B767/3</td>
+                            <td class="p-3">16/09/2025 07:25:03</td>
+                            <td class="p-3">Escala Técnica Cargue</td>
+                            <td class="p-3">CCBDC</td>
+                            <td class="p-3"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Borrador</span></td>
+                            <td class="p-3"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Abierto</span></td>
+                        </tr>
+                        <tr class="hover:bg-violet-50 cursor-pointer" onclick="showDetailView('REP-12269')">
+                            <td class="p-3"><input type="checkbox" class="rounded text-violet-600"></td>
+                            <td class="p-3 text-violet-600 font-medium">REP-12269</td>
+                            <td class="p-3">BOLIVIANA DE AVIACI...</td>
+                            <td class="p-3">BOLIVIANA DE AVIACI...</td>
+                            <td class="p-3">B737/800</td>
+                            <td class="p-3">16/09/2025 10:59:03</td>
+                            <td class="p-3">Escala Técnica Pasajero</td>
+                            <td class="p-3">CP-3206</td>
+                            <td class="p-3"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Borrador</span></td>
+                            <td class="p-3"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Abierto</span></td>
+                        </tr>
+                        <!-- ... más filas ... -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Paginación -->
+            <div class="flex justify-end items-center mt-4 text-sm text-gray-600">
+                <span class="mr-4">1-80 / 12269</span>
+                <button class="p-2 rounded-lg hover:bg-gray-200 transition"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                <button class="p-2 rounded-lg hover:bg-gray-200 transition"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+        </section>
+
+        <!-- VISTA DE DETALLE DEL REPORTE (image.png y tabs) -->
+        <section id="detail-view" class="bg-white rounded-lg shadow-xl hidden">
+            <!-- Breadcrumb y Acciones -->
+            <div class="p-6">
+                <div class="text-sm text-gray-500 mb-4">
+                    <span class="text-violet-600 cursor-pointer" onclick="showListView()">Reporte</span> / <span id="reporte-id">REP-12258</span>
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                    <div class="flex space-x-3">
+                        <button class="px-4 py-2 bg-emerald-500 text-white font-medium rounded-lg shadow-md hover:bg-emerald-600 transition">EDITAR</button>
+                        <button class="px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg shadow-md hover:bg-gray-100 transition">CREAR</button>
+                        <div class="relative group">
+                            <button class="px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg shadow-md hover:bg-gray-100 transition">
+                                Imprimir <i data-lucide="chevron-down" class="w-4 h-4 inline ml-1"></i>
+                            </button>
+                            <!-- Dropdown de ejemplo -->
+                            <div class="absolute hidden group-hover:block bg-white shadow-xl rounded-lg mt-1 w-40 z-20">
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Imprimir A</a>
+                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Imprimir B</a>
+                            </div>
+                        </div>
+                        <div class="relative group">
+                             <button class="px-4 py-2 border border-gray-300 text-gray-700 font-medium rounded-lg shadow-md hover:bg-gray-100 transition">
+                                Acción <i data-lucide="chevron-down" class="w-4 h-4 inline ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex space-x-2 text-sm text-gray-500 mt-4 md:mt-0">
+                        <span class="text-red-600 font-medium px-3 py-1 bg-red-100 rounded-lg">BORRADOR</span>
+                        <div class="flex items-center space-x-1">
+                            <span class="text-gray-900 font-semibold">12</span>/80
+                            <button class="p-1 rounded-lg hover:bg-gray-200 transition"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                            <button class="p-1 rounded-lg hover:bg-gray-200 transition"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen Superior (image.png) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 border p-6 rounded-lg bg-gray-50 mb-6">
+                    <!-- Columna Izquierda -->
+                    <div class="space-y-2 text-sm">
+                        <p><span class="text-gray-500">Número de Reporte:</span> <span class="font-medium text-gray-900">REP-12258</span></p>
+                        <p><span class="text-gray-500">Escoja el Vuelo:</span> <span class="font-medium text-blue-600">LAN CARGO L7-1813 BOG 16-09-2025</span></p>
+                        <p><span class="text-gray-500">Tipo de Servicio:</span> <span class="font-medium">Escala Comercial Carguero</span></p>
+                        <p><span class="text-gray-500">Origen:</span> <span class="font-medium">MIA</span></p>
+                        <p><span class="text-gray-500">Destino:</span> <span class="font-medium">BOG</span></p>
+                        <p><span class="text-gray-500">Fecha del Vuelo:</span> <span class="font-medium">16/09/2025</span></p>
+                    </div>
+
+                    <!-- Columna Central -->
+                    <div class="space-y-2 text-sm">
+                        <p><span class="text-gray-500">Vuelo:</span> <span class="font-medium text-blue-600">L7-1813</span></p>
+                        <p><span class="text-gray-500">Línea Aérea:</span> <span class="font-medium">LAN CARGO</span></p>
+                        <p><span class="text-gray-500">Matricula:</span> <span class="font-medium">CCBDC</span></p>
+                        <p><span class="text-gray-500">Tipo de Aeronave:</span> <span class="font-medium">B767/3</span></p>
+                    </div>
+                    
+                    <!-- Columna Derecha con Métricas -->
+                    <div class="space-y-2 text-sm flex flex-col justify-between">
+                        <div>
+                            <p><span class="text-gray-500">ETA:</span> <span class="font-medium">16/09/2025 07:25:03 AM</span></p>
+                            <p><span class="text-gray-500">ETD:</span> <span class="font-medium">16/09/2025 08:35:03 AM</span></p>
+                            <p><span class="text-gray-500">Sup. Rampa:</span> <span class="font-medium"></span></p>
+                            <p><span class="text-gray-500">Creado Por:</span> <span class="font-medium text-blue-600">CCO</span></p>
+                            <p><span class="text-gray-500">Creado El:</span> <span class="font-medium">15/09/2025 10:07:18 PM</span></p>
+                        </div>
+                        <div class="flex justify-end space-x-6 text-center">
+                            <div>
+                                <p class="text-2xl font-bold text-gray-800">15</p>
+                                <p class="text-sm text-gray-500">Guías</p>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold text-gray-800">45,363</p>
+                                <p class="text-sm text-gray-500">Kilos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN DE TABS (image (1).png, image (5).png, etc) -->
+                <div class="mt-8">
+                    <h3 class="text-lg font-semibold text-gray-700 mb-4">Demoras</h3>
+                    
+                    <!-- Botones de Pestañas -->
+                    <div class="flex border-b border-gray-300 space-x-4 mb-6">
+                        <button id="tab-carga-btn" class="tab-button active px-4 py-2 text-gray-600 hover:text-violet-600 transition" data-tab="carga">Carga</button>
+                        <button id="tab-sap-btn" class="tab-button px-4 py-2 text-gray-600 hover:text-violet-600 transition" data-tab="sap">SAP</button>
+                        <button id="tab-gse-btn" class="tab-button px-4 py-2 text-gray-600 hover:text-violet-600 transition" data-tab="gse">GSE</button>
+                        <button id="tab-firmas-btn" class="tab-button px-4 py-2 text-gray-600 hover:text-violet-600 transition" data-tab="firmas">FIRMAS</button>
+                    </div>
+
+                    <!-- Contenido de las Pestañas -->
+                    <div id="tab-content-container">
+
+                        <!-- PESTAÑA CARGA (image (1).png, image (2).png, image (3).png) -->
+                        <div id="tab-carga" class="tab-content">
+                            <h4 class="text-md font-medium text-gray-600 mb-4">Personal en Cargue</h4>
+                            <div class="flex space-x-2 mb-6">
+                                <span class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm">CARLOS CEBALLOS</span>
+                                <span class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm">Justo castillo</span>
+                                <span class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm">NECTOR JAEN</span>
+                            </div>
+
+                            <!-- Descargue vs Cargue -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <!-- Columna Descargue -->
+                                <div>
+                                    <h5 class="text-xl font-semibold mb-4 text-gray-800 border-b pb-2">Descargue</h5>
+                                    <div class="space-y-3 text-sm">
+                                        <p><span class="text-gray-500">Entrega de Documentos</span></p>
+                                        <p><span class="text-gray-500">Hora de Aterrizaje</span> <span class="font-medium block">16/09/2025 07:27:24 AM</span></p>
+                                        <p><span class="text-gray-500">Hora en Bloqueo</span> <span class="font-medium block">16/09/2025 07:35:33 AM</span></p>
+                                        <p><span class="text-gray-500">Hora en Fumigación</span></p>
+                                        <p><span class="text-gray-500">Hora Apertura de Bodega</span></p>
+                                        <p><span class="text-gray-500">Kg IN Totales</span> <span class="text-xl font-bold text-red-600 block">40,257.44</span></p>
+                                    </div>
+                                </div>
+                                <!-- Columna Cargue -->
+                                <div>
+                                    <h5 class="text-xl font-semibold mb-4 text-gray-800 border-b pb-2">Cargue</h5>
+                                    <div class="space-y-3 text-sm">
+                                        <p><span class="text-gray-500">Entrega de Documentos</span></p>
+                                        <p><span class="text-gray-500">Hora de Desbloqueo</span> <span class="font-medium block">16/09/2025 09:01:03 AM</span></p>
+                                        <p><span class="text-gray-500">Hora de Carretteo</span> <span class="font-medium block">16/09/2025 09:09:07 AM</span></p>
+                                        <p><span class="text-gray-500">Hora de Decolaje</span> <span class="font-medium block">16/09/2025 09:19:13 AM</span></p>
+                                        <p><span class="text-gray-500">Hora Cierre de Bodega</span></p>
+                                        <p><span class="text-gray-500">Kg OUT Totales</span> <span class="text-xl font-bold text-green-600 block">8,167.30</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <hr class="my-8">
+                            
+                            <!-- Distribución por Bodega (image (2).png, image (3).png) -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <h5 class="col-span-2 text-xl font-semibold mb-4 text-gray-800">Bodegas (Descargue vs Cargue)</h5>
+                                <!-- Sección Main Deck -->
+                                <div class="p-4 border rounded-lg bg-gray-50">
+                                    <h6 class="font-bold text-lg mb-2">Main Deck</h6>
+                                    <p class="text-xs text-gray-500">Inicio Main</p>
+                                    <p class="font-medium text-sm mb-2">16/09/2025 07:59:57 AM</p>
+                                    <p class="text-xs text-gray-500">Fin Main</p>
+                                    <p class="font-medium text-sm mb-2">16/09/2025 08:30:04 AM</p>
+                                    <p class="text-xs text-gray-500">Pallet In Main: <span class="text-lg font-bold ml-1">20</span></p>
+                                    <p class="text-xs text-gray-500">Pallet Out Main: <span class="text-lg font-bold ml-1">7</span></p>
+                                </div>
+                                <!-- Sección Front Belly -->
+                                <div class="p-4 border rounded-lg bg-gray-50">
+                                    <h6 class="font-bold text-lg mb-2">Front Belly</h6>
+                                    <p class="text-xs text-gray-500">Inicio Front</p>
+                                    <p class="font-medium text-sm mb-2">16/09/2025 08:26:42 AM</p>
+                                    <p class="text-xs text-gray-500">Fin Front</p>
+                                    <p class="font-medium text-sm mb-2">16/09/2025 08:32:51 AM</p>
+                                    <p class="text-xs text-gray-500">Pallet In Front: <span class="text-lg font-bold ml-1">3</span></p>
+                                    <p class="text-xs text-gray-500">Pallet Out Front: <span class="text-lg font-bold ml-1">4</span></p>
+                                </div>
+                                <!-- Sección Rear Belly -->
+                                <div class="p-4 border rounded-lg bg-gray-50">
+                                    <h6 class="font-bold text-lg mb-2">Rear Belly</h6>
+                                    <p class="text-xs text-gray-500">Inicio Rear</p>
+                                    <p class="font-medium text-sm mb-2">16/09/2025 07:45:03 AM</p>
+                                    <p class="text-xs text-gray-500">Fin Rear</p>
+                                    <p class="font-medium text-sm mb-2">16/09/2025 07:57:10 AM</p>
+                                    <p class="text-xs text-gray-500">Pallet In Rear: <span class="text-lg font-bold ml-1">7</span></p>
+                                    <p class="text-xs text-gray-500">Pallet Out Rear: <span class="text-lg font-bold ml-1">0</span></p>
+                                </div>
+                                <!-- Sección Bulk -->
+                                <div class="p-4 border rounded-lg bg-gray-50">
+                                    <h6 class="font-bold text-lg mb-2">Bulk</h6>
+                                    <p class="text-xs text-gray-500">Bultos In Bulk: <span class="text-lg font-bold ml-1">0</span></p>
+                                    <p class="text-xs text-gray-500">Bultos Out Bulk: <span class="text-lg font-bold ml-1">0</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PESTAÑA SAP (image (5).png) -->
+                        <div id="tab-sap" class="tab-content hidden">
+                            <h5 class="text-xl font-semibold mb-4 text-gray-800">Pasajero</h5>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                                <div><span class="text-gray-500">Pasajeros Entrantes:</span> <span class="font-medium">0</span></div>
+                                <div><span class="text-gray-500">Bod. Del.</span></div>
+                                <div><span class="text-gray-500">Pasajeros Salientes:</span> <span class="font-medium">0</span></div>
+                                <div><span class="text-gray-500">Bod. Tras.</span></div>
+                                <div><span class="text-gray-500">Equipaje Entrante:</span> <span class="font-medium">0</span></div>
+                                <div><span class="text-gray-500">Hora Ejecutiva</span></div>
+                                <div><span class="text-gray-500">Equipaje Salientes:</span> <span class="font-medium">0</span></div>
+                                <div><span class="text-gray-500">Hora Turista</span></div>
+                            </div>
+                            <hr class="my-6">
+                            <h5 class="text-xl font-semibold mb-4 text-gray-800">Notas de SAP</h5>
+                            <p class="text-gray-600">No hay notas registradas en SAP.</p>
+                        </div>
+
+                        <!-- PESTAÑA GSE (image (6).png) -->
+                        <div id="tab-gse" class="tab-content hidden">
+                            <h5 class="text-xl font-semibold mb-4 text-gray-800">Personal de GSE</h5>
+                            <p class="text-gray-600 mb-6">Lista de personal GSE (Ground Support Equipment).</p>
+
+                            <h5 class="text-xl font-semibold mb-4 text-gray-800">Equipos</h5>
+                            <div class="overflow-x-auto border rounded-lg">
+                                <table class="min-w-full divide-y divide-gray-200">
+                                    <thead>
+                                        <tr class="text-left text-xs font-medium text-gray-500 uppercase tracking-wider bg-gray-50">
+                                            <th class="p-3">Nombre</th>
+                                            <th class="p-3">Número de equipo</th>
+                                            <th class="p-3">Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="bg-white divide-y divide-gray-200 text-sm">
+                                        <tr>
+                                            <td class="p-3">LANTIS/Loader LANTIS/L-08</td>
+                                            <td class="p-3">L-08</td>
+                                            <td class="p-3"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Operativo</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3">TLD/Loader 10 TLD/L10/TLD</td>
+                                            <td class="p-3">L10/TLD</td>
+                                            <td class="p-3"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Operativo</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3">Andino/Andino/Montacarga XL/MTXL-05</td>
+                                            <td class="p-3">MTXL-05</td>
+                                            <td class="p-3"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Operativo</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3">LINDE/Linde-MTXL06/MTXL-06</td>
+                                            <td class="p-3">MTXL-06</td>
+                                            <td class="p-3"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Operativo</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- PESTAÑA FIRMAS (image (7).png) -->
+                        <div id="tab-firmas" class="tab-content hidden">
+                            <h5 class="text-xl font-semibold mb-4 text-gray-800">Firmas</h5>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div>
+                                    <p class="text-gray-500 mb-2">Firma del Cliente</p>
+                                    <div class="border border-dashed border-gray-400 h-40 flex items-center justify-center rounded-lg bg-white">
+                                        <span class="text-gray-400 font-bold text-xl">FIRMA</span>
+                                    </div>
+                                    <p class="mt-4 text-gray-500">Nombre del Cliente:</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-500 mb-2">Firma del Supervisor</p>
+                                    <div class="border border-gray-300 h-40 flex items-center justify-center rounded-lg bg-white relative">
+                                        <!-- Simulación de la firma -->
+                                        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 160">
+                                            <path d="M 50 100 Q 150 50, 250 100 T 350 80" stroke="black" fill="transparent" stroke-width="2"/>
+                                            <text x="300" y="100" font-family="Arial" font-size="70" fill="black" font-style="italic">J.C</text>
+                                            <line x1="50" y1="130" x2="350" y2="130" stroke="gray" stroke-dasharray="5,5" stroke-width="1"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Footer (Notas y Chatter) -->
+                <div class="mt-10 pt-6 border-t border-gray-200">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <input type="text" placeholder="Escribir mensaje" class="flex-grow px-4 py-2 border border-gray-300 rounded-lg">
+                        <button class="px-4 py-2 bg-violet-600 text-white rounded-lg hover:bg-violet-700 transition">Enviar</button>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-500">
+                        <a href="#" class="hover:underline">Poner una nota</a>
+                        <div class="flex items-center space-x-4">
+                            <span>0 <i data-lucide="message-square" class="w-4 h-4 inline ml-1"></i></span>
+                            <span>Seguir <i data-lucide="user-plus" class="w-4 h-4 inline ml-1"></i></span>
+                            <span>1 <i data-lucide="user-check" class="w-4 h-4 inline ml-1"></i></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Historial de notas (image (4).png) -->
+                    <div class="mt-8 space-y-4">
+                        <div class="bg-gray-50 p-4 rounded-lg border">
+                            <p class="text-xs text-gray-500 mb-2">Nota de CCO hace una hora</p>
+                            <ul class="list-disc list-inside text-sm text-gray-700 space-y-1">
+                                <li>Notas del Reporte: POSIC LIDER DE VUELO $\rightarrow$ POSIC 703 LIDER DE VUELO JC</li>
+                                <li>Inicio Main Desc: 16 de septiembre de 2025 7:59</li>
+                                <li>Inicio Front Desc: 16 de septiembre de 2025 8:26</li>
+                                <!-- ... más detalles ... -->
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // Estado y lógica de navegación de vistas
+        const listView = document.getElementById('list-view');
+        const detailView = document.getElementById('detail-view');
+        const reporteIdEl = document.getElementById('reporte-id');
+
+        function showDetailView(reporteId) {
+            reporteIdEl.textContent = reporteId;
+            listView.classList.add('hidden');
+            detailView.classList.remove('hidden');
+            activateTab('carga'); // Mostrar siempre la pestaña 'Carga' al entrar
+        }
+
+        function showListView() {
+            listView.classList.remove('hidden');
+            detailView.classList.add('hidden');
+        }
+
+        // Lógica de Tabs
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.getAttribute('data-tab');
+                activateTab(tabName);
+            });
+        });
+
+        function activateTab(tabName) {
+             // Desactivar todos los botones y ocultar todos los contenidos
+            tabButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            tabContents.forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Activar el botón y mostrar el contenido correspondiente
+            document.querySelector(`.tab-button[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+        }
+
+        // Inicializar la vista de lista al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            showListView();
+        });
+    </script>
+</body>
+</html>
